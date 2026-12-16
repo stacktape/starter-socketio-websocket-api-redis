@@ -6,9 +6,7 @@
     "url": "https://github.com/stacktape/stacktape/issues"
   },
   "author": "Stacktape team <info@stacktape.com> (https://stacktape.com)",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "scripts": {},
   "dependencies": {
     "@socket.io/redis-adapter": "^7.2.0",
     "@types/express": "^5.0.6",
@@ -19,7 +17,7 @@
   },
   "devDependencies": {
     "@types/node": "^25.2.1",
-    "stacktape": "^3.4.0",
+    "stacktape": "^4.0.0-0",
     "typescript": "^5.9.3"
   }
 }

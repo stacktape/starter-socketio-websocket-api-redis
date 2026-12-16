@@ -13,7 +13,7 @@ const createSocketConnection = (): Promise<Socket> => {
   return new Promise((resolve, reject) => {
     const socket = ioClient(`http://${process.env.LOAD_BALANCER_DOMAIN}`, {
       path: '/websockets',
-      transports: ['websocket']
+      transports: ['websocket'],
     });
 
     socket.on('connect', () => {

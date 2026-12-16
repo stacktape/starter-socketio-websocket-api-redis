@@ -6,7 +6,10 @@ import { createClient } from 'redis';
 import express from 'express';
 
 const interfaces = os.networkInterfaces();
-const internalIpAddressOfContainer = Object.values(interfaces).flat().find((i) => i && !i.internal && i.family === 'IPv4')?.address || 'unknown';
+const internalIpAddressOfContainer =
+  Object.values(interfaces)
+    .flat()
+    .find((i) => i && !i.internal && i.family === 'IPv4')?.address || 'unknown';
 
 // create Socket.io server with express according to https://socket.io/docs/v4/server-initialization/#with-express
 const app = express();
@@ -16,7 +19,7 @@ app.use('/', async (_req, res) => {
 });
 const httpServer = createServer(app);
 const io = new Server(httpServer, {
-  path: '/websockets'
+  path: '/websockets',
 });
 
 io.on('connection', (socket) => {
@@ -28,7 +31,9 @@ io.on('connection', (socket) => {
 });
 
 // create Redis pub and sub clients
-const redisUrl = process.env.STP_REDIS_CONNECTION_STRING || `redis://${process.env.STP_REDIS_HOST}:${process.env.STP_REDIS_PORT || '6379'}`;
+const redisUrl =
+  process.env.STP_REDIS_CONNECTION_STRING ||
+  `redis://${process.env.STP_REDIS_HOST}:${process.env.STP_REDIS_PORT || '6379'}`;
 const pubClient = createClient({ url: redisUrl });
 pubClient.on('error', console.error);
 const subClient = pubClient.duplicate();
